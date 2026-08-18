@@ -2,17 +2,31 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 
-<h1>Welcome to the home page of the Movie Reviews App!, {{name}}</h1>
-<h2>this is the full home page</h2>
+<div class="container my-4">
 
-<div class="container">
+    <h1 class="text-center mb-2">
+        Welcome to the Movie Reviews App, {{ name }}!
+    </h1>
 
-    <form action="">
+    <h2 class="text-center text-muted mb-4">
+        This is the full home page
+    </h2>
+
+    <!-- Search -->
+    <form action="" method="get" class="mb-5">
         <div class="mb-3">
             <label for="searchMovie" class="form-label">
                 Search for Movie:
             </label>
-            <input type="text" class="form-control" name="searchMovie" />
+
+            <input
+                type="text"
+                class="form-control"
+                id="searchMovie"
+                name="searchMovie"
+                value="{{ searchTerm }}"
+                placeholder="Enter a movie title..."
+            >
         </div>
 
         <button type="submit" class="btn btn-primary">
@@ -20,23 +34,75 @@
         </button>
     </form>
 
-    <p>Searching for {{ searchTerm }}</p>
+    {% if searchTerm %}
+        <p class="mb-4">
+            Searching for: <strong>{{ searchTerm }}</strong>
+        </p>
+    {% endif %}
 
-    {% for movie in movies %}
+    <!-- Movies -->
+    <div class="row">
 
-        <h2>{{ movie.title }}</h2>
+        {% for movie in movies %}
 
-        <h3>{{ movie.description }}</h3>
+            <!-- 1 columna en pantalla pequeña, 3 en pantalla mediana/grande -->
+            <div class="col-12 col-md-4 mb-4">
 
-        <img src="{{ movie.image.url }}" width="250">
+                <div class="card h-100 shadow-sm">
 
-        {% if movie.url %}
-            <br>
-            <a href="{{ movie.url }}">Movie Link</a>
-        {% endif %}
+                    {% if movie.image %}
+                        <img
+                            src="{{ movie.image.url }}"
+                            class="card-img-top"
+                            alt="{{ movie.title }}"
+                            style="height: 300px; object-fit: cover;"
+                        >
+                    {% endif %}
 
-        <hr>
+                    <div class="card-body d-flex flex-column">
 
-    {% endfor %}
+                        <h5 class="card-title">
+                            {{ movie.title }}
+                        </h5>
+
+                        <p class="card-text">
+                            <strong>Genre:</strong> {{ movie.genre }}
+                        </p>
+
+                        <p class="card-text">
+                            <strong>Year:</strong> {{ movie.year }}
+                        </p>
+
+                        <p class="card-text">
+                            {{ movie.description }}
+                        </p>
+
+                        {% if movie.url %}
+                            <a
+                                href="{{ movie.url }}"
+                                class="btn btn-primary mt-auto"
+                                target="_blank"
+                            >
+                                Movie Link
+                            </a>
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        {% empty %}
+
+            <div class="col-12">
+                <div class="alert alert-warning text-center">
+                    No movies found.
+                </div>
+            </div>
+
+        {% endfor %}
+
+    </div>
 
 </div>
